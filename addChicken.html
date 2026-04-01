@@ -11,16 +11,201 @@
         body {
             font-family: Arial, sans-serif;
             background-color: #f8f9fa;
-            margin: 20px;
+            padding: 15px;
         }
+
+        .container {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0 15px;
+        }
+
         .form-container {
             background-color: #ffffff;
             padding: 20px;
             border-radius: 5px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
         }
+
+        .form-container h2{
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .mb-3 {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .form-control, .form-select {
+            font-size: 1rem;
+            padding: 10px;
+        }
+
+        .btn {
+            font-size: clamp(0.95rem, 2vw, 1rem);
+            padding: 10px 30px;
+        }
+
         .table-container {
             margin-top: 30px;
+        }
+
+        .table-container h2{
+            font-size: clamp(1.3rem, 4vw, 1.8rem);
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .table {
+            width: 100%;
+            background-color: white;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .table thead {
+            background-color: #035e12;
+            color: white;
+        }
+
+        .table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .table tbody tr {
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        .table tbody td {
+            padding: 12px 15px;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* Tablet devices */
+        @media (max-width: 768px){
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 0 10px;
+            }
+
+            .form-container {
+                padding: 15px;
+            }
+
+            .table th {
+                padding: 12px;
+                font-size: 0.9rem;
+            }
+
+            .table tbody td {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Mobile devices */
+        @media (max-width: 600px){
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 0;
+            }
+
+            .form-container {
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+
+            .form-container h2 {
+                font-size: 1.3rem;
+            }
+
+            .mb-3 {
+                margin-bottom: 12px;
+            }
+
+            .form-label {
+                font-size: 0.9rem;
+            }
+
+            .form-control, .form-select {
+                font-size: 16px;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .table-container {
+                margin-top: 20px;
+            }
+
+            .table-container h2 {
+                font-size: 1.3rem;
+            }
+
+            .table {
+                display: block;
+                width: 100%;
+            }
+
+            .table thead {
+                display: none;
+            }
+
+            .table tbody {
+                display: block;
+                width: 100%;
+            }
+
+            .table tbody tr {
+                display: block;
+                margin-bottom: 15px;
+                border: 1px solid #dee2e6;
+                border-radius: 5px;
+                background-color: white;
+            }
+
+            .table tbody td {
+                display: block;
+                width: 100%;
+                text-align: left;
+                padding: 10px;
+                border: none;
+            }
+
+            .table tbody td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                color: #035e12;
+                display: block;
+                font-size: 0.85rem;
+                margin-bottom: 5px;
+            }
         }
     </style>
 
@@ -79,8 +264,14 @@
             const breedCell = newRow.insertCell(2);
 
             nameCell.textContent = name;
+            nameCell.setAttribute('data-label', 'Name');
+            
             ageCell.textContent = age;
+            ageCell.setAttribute('data-label', 'Age');
+            
             breedCell.textContent = breed;
+            breedCell.setAttribute('data-label', 'Breed');
+            
             document.getElementById('chickenForm').reset();
         });
     </script>
